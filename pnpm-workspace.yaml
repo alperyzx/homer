@@ -1,3 +1,15 @@
+overrides:
+  "postcss-selector-parser@>=6.0.0 <7.1.6": "^7.1.7"
+  "source-map-js@>=1.0.0 <1.2.2": "^1.2.2"
+  "brace-expansion@<1.1.21": "^1.1.21"
+  "brace-expansion@>=2.0.0 <2.1.7": "^2.1.7"
+  "brace-expansion@>=4.0.0 <5.0.12": "^5.0.12"
+  "fast-uri@>=3.0.0 <3.1.9": "^3.1.9"
+  "serialize-javascript@<7.1.3": "^7.1.4"
+  "qs@<6.16.0": "^6.16.1"
+  "follow-redirects@<1.16.1": "^1.16.1"
+
+# Allow trusted native/build-script packages to run their postinstall scripts (pnpm 11 allowBuilds)
 allowBuilds:
-  '@parcel/watcher': true
   esbuild: true
+  "@parcel/watcher": true
