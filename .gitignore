@@ -8,9 +8,8 @@ tests
 .env.*.local
 
 # Log files
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
+*.log*
+
 
 # Editor directories and files
 .idea
@@ -23,8 +22,7 @@ yarn-error.log*
 
 # App configuration
 config.yml
-
-.drone.yml
+*.yml
 
 # Specific Agent file
 CLAUDE.md
