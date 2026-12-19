@@ -1,20 +1,20 @@
+allowBuilds:
+  "@parcel/watcher": false
 overrides:
-  "postcss-selector-parser@>=6.0.0 <7.1.6": "^7.1.7"
-  "source-map-js@>=1.0.0 <1.2.2": "^1.2.2"
-  "brace-expansion@<1.1.21": "^1.1.21"
-  "brace-expansion@>=2.0.0 <2.1.7": "^2.1.7"
-  "brace-expansion@>=4.0.0 <5.0.12": "^5.0.12"
-  "fast-uri@>=3.0.0 <3.1.9": "^3.1.9"
-  "serialize-javascript@<7.1.3": "^7.1.4"
-  "qs@<6.16.0": "^6.16.1"
   "follow-redirects@<1.16.2": "^1.16.2"
   "cross-spawn@<7.1.1": "^7.1.1"
-  "minimatch@>=7.0.0 <11.0.8": "^11.0.8"
   "semver@>=6.0.0 <6.3.2": "^6.3.2"
   "semver@>=7.0.0 <7.8.6": "^7.8.6"
   "terser@<5.51.3": "^5.51.3"
-
-# Allow trusted native/build-script packages to run their postinstall scripts (pnpm 11 allowBuilds)
-allowBuilds:
-  esbuild: true
-  "@parcel/watcher": true
+  # workbox-build 7.4.1 requires glob 11, which has moderate advisories.
+  # Remove once a Workbox release includes https://github.com/GoogleChrome/workbox/pull/3604
+  workbox-build>glob: ^14.0.6
+  # @vue/test-utils 2.6.0 requires js-beautify, whose glob 13 and minimatch 10 (through editorconfig 3) have moderate advisories.
+  # Remove once a @vue/test-utils release includes https://github.com/vuejs/test-utils/pull/3048
+  js-beautify>glob: ^14.0.6
+  editorconfig>minimatch: ^11.0.8
+trustPolicy: no-downgrade
+trustPolicyExclude:
+  # workbox-build 7.4.1 requires this fork of rollup-plugin-off-main-thread, published without provenance.
+  # Remove once a Workbox release includes https://github.com/GoogleChrome/workbox/pull/3604
+  - "@trickfilm400/rollup-plugin-off-main-thread@3.0.0-pre1"

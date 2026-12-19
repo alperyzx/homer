@@ -1,11 +1,11 @@
 .DS_Store
 node_modules
 /dist
-tests
+.eslintcache
 
 # local env files
-.env.local
-.env.*.local
+.env
+.env.*
 
 # Log files
 *.log*
@@ -22,7 +22,10 @@ tests
 
 # App configuration
 config.yml
-*.yml
+/public/assets/**/*.yml
+/public/assets/**/*.yaml
+
+.drone.yml
 
 # Specific Agent file
 CLAUDE.md
