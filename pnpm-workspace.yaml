@@ -7,7 +7,12 @@ overrides:
   "fast-uri@>=3.0.0 <3.1.9": "^3.1.9"
   "serialize-javascript@<7.1.3": "^7.1.4"
   "qs@<6.16.0": "^6.16.1"
-  "follow-redirects@<1.16.1": "^1.16.1"
+  "follow-redirects@<1.16.2": "^1.16.2"
+  "cross-spawn@<7.1.1": "^7.1.1"
+  "minimatch@>=7.0.0 <11.0.8": "^11.0.8"
+  "semver@>=6.0.0 <6.3.2": "^6.3.2"
+  "semver@>=7.0.0 <7.8.6": "^7.8.6"
+  "terser@<5.51.3": "^5.51.3"
 
 # Allow trusted native/build-script packages to run their postinstall scripts (pnpm 11 allowBuilds)
 allowBuilds:
