@@ -27,14 +27,6 @@ message:
   icon: "fas fa-circle-info"
   content: "This page is loaded through <code>externalConfig</code>, and its search hotkey is <kbd>Shift</kbd>."
 
-links:
-  - name: "Home"
-    icon: "fas fa-house"
-    url: "#"
-  - name: "Minimal"
-    icon: "fas fa-eye-slash"
-    url: "#minimal"
-
 services:
   - name: "Cards and links"
     icon: "fa-solid fa-link"
@@ -60,6 +52,41 @@ services:
               dark: "#e8f0fe"
           - name: "New"
             url: "https://www.reddit.com/r/selfhosted/new/"
+      - name: "Quick links"
+        icon: "fas fa-bolt"
+        subtitle: "Three quick links with emojis and a long tag"
+        tag: "documentation-and-community"
+        tagstyle: "is-primary"
+        url: "https://github.com/homer-dashboard/homer"
+        target: "_blank"
+        quick:
+          - name: "📖 Docs"
+            url: "https://github.com/homer-dashboard/homer/tree/main/docs"
+            target: "_blank"
+          - name: "🐛 Issues"
+            url: "https://github.com/homer-dashboard/homer/issues"
+            target: "_blank"
+          - name: "🚀 Releases"
+            url: "https://github.com/homer-dashboard/homer/releases"
+            target: "_blank"
+      - name: "Ask before opening"
+        icon: "fas fa-circle-question"
+        subtitle: "Quick links that ask for a search term or a path"
+        url: "https://github.com/homer-dashboard/homer"
+        target: "_blank"
+        quick:
+          - name: "Search"
+            icon: "fas fa-magnifying-glass"
+            url: "https://github.com/homer-dashboard/homer/issues?q={input}"
+            prompt: "Search the issues for"
+            target: "_blank"
+          - name: "Open"
+            icon: "fas fa-folder-open"
+            url: "https://github.com/homer-dashboard/homer/{input}"
+            prompt:
+              label: "Path in the repository"
+              encode: false
+            target: "_blank"
       - name: "Styled card"
         icon: "fas fa-palette"
         subtitle: "Background per theme and a class"
@@ -75,10 +102,6 @@ services:
       - name: "No link"
         icon: "fas fa-unlink"
         subtitle: "A card without a url"
-      - name: "Go to the minimal page"
-        icon: "fas fa-eye-slash"
-        subtitle: "Links to #minimal"
-        url: "#minimal"
       - name: "Copy to clipboard"
         type: "CopyToClipboard"
         icon: "fas fa-copy"
@@ -89,6 +112,7 @@ services:
 
   - name: "Smart card options"
     logo: "assets/tools/sample2.png"
+    class: "highlight-green"
     items:
       - name: "Ping every 15 s"
         type: "Ping"
@@ -111,6 +135,7 @@ services:
 
   - name: "Long subtitles"
     icon: "fas fa-text-width"
+    class: "highlight-orange"
     items:
       - name: "Healthchecks"
         type: "Healthchecks"
@@ -139,7 +164,8 @@ services:
           - name: "Events"
             url: "#features"
 
-  - items:
+  - class: "highlight-blue"
+    items:
       - name: "Group without a name"
         icon: "fas fa-layer-group"
         subtitle: "No group header"
